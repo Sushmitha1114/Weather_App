@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Weather (no-key)</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <div class="container">
+      <h1>hey there!! Do u want to know Weather condition in ur city Enter ur city here </h1>
+
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="error">
+            {% for m in messages %}{{ m }}{% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <form method="GET" action="{{ url_for('index') }}">
+        <input type="text" name="city" placeholder="Enter city (e.g. London)" value="{{ city|default('') }}" required>
+        <button type="submit">Get Weather</button>
+      </form>
+
+      {% if weather %}
+        <div class="card">
+          <div class="left">
+            <img src="{{ weather.icon_url }}" alt="icon" class="icon">
+          </div>
+          <div class="right">
+            <div class="temp">{{ weather.temp_C }}°C</div>
+            <div class="desc">{{ weather.description }}</div>
+            <div class="small">Feels like: {{ weather.feels_like_C }}°C</div>
+            <div class="small">Humidity: {{ weather.humidity }}%</div>
+            <div class="small">Wind: {{ weather.wind_kph }} km/h</div>
+          </div>
+        </div>
+      {% endif %}
+      <p class="note">Data from wttr.in (no API key required). For some cities the icon may be empty.</p>
+    </div>
+  </body>
+</html>
